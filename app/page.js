@@ -20,7 +20,7 @@ export default function Page() {
           <div className="strip">
             <img src="/images/shoreline.jpg" alt="Woman in a long yellow dress standing at the edge of a pale green sea" style={{ objectPosition: "60% 80%" }} />
             <img src="/images/ginger.jpg" alt="Ginger cat tipping its head right back to look at the camera" style={{ objectPosition: "50% 65%" }} />
-            <img src="/images/elder.jpg" alt="Black and white portrait of an old man with a long white beard smoking a pipe" style={{ objectPosition: "32% 30%" }} />
+            <img src="/images/leather.jpg" alt="Man in round sunglasses, a brown leather jacket and a tie, looking off to one side" style={{ objectPosition: "23% 30%" }} />
             <img src="/images/ponies.jpg" alt="Two shaggy ponies resting their heads together in the snow" style={{ objectPosition: "42% 50%" }} />
           </div>
         </div>

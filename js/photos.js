@@ -10,7 +10,7 @@ export const PHOTOS = [
   { file: "laughter.jpg", w: 960, h: 640, series: "People", title: "Laughter", note: "Afternoon by the fence", alt: "Young woman with braids and hoop earrings laughing in the sun" },
   { file: "whiskers.jpg", w: 960, h: 640, series: "Animals", title: "Whiskers", note: "Something overhead", alt: "Grey kitten looking up against a black background" },
   { file: "ridgeline.jpg", w: 2400, h: 1500, small: true, series: "Mountains", title: "Ridgeline", note: "First light, valley haze", alt: "Mountain ridges receding into warm haze at first light" },
-  { file: "elder.jpg", w: 1500, h: 1000, series: "People", title: "Elder", note: "A life in every line", alt: "Black and white portrait of an old man with a long white beard smoking a pipe" },
+  { file: "leather.jpg", w: 1200, h: 1408, series: "People", title: "Leather jacket", note: "Waiting on the city", alt: "Man in round sunglasses, a brown leather jacket and a tie, looking off to one side" },
   { file: "ponies.jpg", w: 960, h: 640, series: "Animals", title: "Ponies", note: "Close company in the cold", alt: "Two shaggy ponies resting their heads together in the snow" },
   { file: "redcoat.jpg", w: 960, h: 640, series: "People", title: "Orange coat", note: "Winter woods", alt: "Woman with long curly hair in an orange coat among snowy trees" },
   { file: "borealis.jpg", w: 1280, h: 1600, small: true, series: "Night", title: "Borealis", note: "Still water, midnight", alt: "Green aurora over snowy peaks reflected in a dark lake" },
