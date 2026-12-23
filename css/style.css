@@ -1,0 +1,127 @@
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url(../fonts/familjen-grotesk.woff2) format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#fff, #1b111e);
+  --ink: light-dark(#2b1a2f, #f6ebe6);
+  --soft: light-dark(#6d5b70, #b9a5b8);
+  --dawn: light-dark(#f4bb95, #4a2a45);   /* about section */
+  --plum: #35203a;                         /* footer and viewer */
+  --peach: #f7c7a6;
+  --gutter: max(16px, 4vw);
+}
+:root[data-theme=light] { color-scheme: light }
+:root[data-theme=dark] { color-scheme: dark }
+
+* { box-sizing: border-box; min-width: 0 }
+html { scroll-behavior: smooth; scroll-padding-top: 64px }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.55 "Familjen Grotesk", "Helvetica Neue", Arial, sans-serif;
+  overflow-x: clip;
+}
+img { display: block; max-width: 100% }
+h1, h2 { margin: 0; font-weight: 500; line-height: 1.05; letter-spacing: -.02em; text-wrap: balance }
+h2 { font-size: clamp(30px, 3.6vw, 46px) }
+p { margin: 0; max-width: 60ch }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px }
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: 3px solid currentColor; outline-offset: 3px }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.skip { position: absolute; left: 16px; top: -80px; z-index: 4; padding: 12px 16px; background: var(--plum); color: #fff }
+.skip:focus { top: 16px }
+.note { padding: 18px var(--gutter) 0; color: var(--soft); font-size: 15px }
+
+/* The header stays in view, on the page colour so it is always readable. */
+.site { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; height: 64px; padding-inline: var(--gutter); background: var(--bg) }
+.site a { display: inline-block; padding: 10px 0; text-decoration: none }
+.site nav { display: flex; gap: clamp(20px, 2.4vw, 32px) }
+.site nav a { background: linear-gradient(currentColor, currentColor) 0 calc(100% - 8px) / 0 2px no-repeat; transition: background-size .3s }
+.site nav a:hover { background-size: 100% 2px }
+.name { font-size: 26px; font-weight: 700; letter-spacing: -.03em }
+
+.hero { display: flex; flex-direction: column; height: calc(100vh - 64px); height: calc(100svh - 64px); min-height: 520px; max-height: 1000px }
+h1 { max-width: 17em; padding: clamp(16px, 4vh, 48px) var(--gutter) clamp(24px, 5vh, 56px); font-size: clamp(36px, 5.4vw, 84px); letter-spacing: -.03em }
+.strip { flex: 1; display: flex; gap: 8px; min-height: 0; padding-inline: 8px }
+.strip img { flex: 1 1 0; width: 0; height: 100%; object-fit: cover; transition: flex-grow .6s cubic-bezier(.2, .7, .2, 1) }
+@media (hover: hover) { .strip img:hover { flex-grow: 1.5 } }
+
+.bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 40px; padding: clamp(40px, 6vw, 88px) var(--gutter) 24px }
+#filters { display: flex; flex-wrap: wrap; gap: 0 24px }
+#filters button { min-height: 44px; color: var(--soft); border-bottom: 2px solid transparent }
+#filters button:hover { color: var(--ink) }
+#filters [aria-pressed=true] { color: var(--ink); border-color: currentColor }
+
+/* Gallery.js sets each tile's size so rows fill the width without cropping. */
+#grid { display: flex; flex-wrap: wrap; gap: 8px; padding-inline: 8px }
+#grid button { position: relative; overflow: hidden; background: var(--dawn) }
+#grid img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2, .7, .2, 1) }
+#grid span { position: absolute; inset: auto 0 0; padding: 40px 16px 12px; text-align: left; color: #fff; background: linear-gradient(transparent, #1b111eb3); opacity: 0; transition: opacity .25s }
+#grid button:is(:hover, :focus-visible) img { transform: scale(1.025) }
+#grid button:is(:hover, :focus-visible) span { opacity: 1 }
+#grid button:focus-visible { outline-color: var(--ink); outline-offset: 2px }
+
+#about { display: grid; grid-template-columns: 5fr 7fr; margin-top: clamp(48px, 7vw, 104px); background: var(--dawn) }
+#about > img { width: 100%; height: 100%; max-height: 860px; object-fit: cover }
+#about > div { align-self: center; max-width: 760px; padding: clamp(36px, 6vw, 96px) var(--gutter) clamp(36px, 6vw, 96px) clamp(24px, 6vw, 96px) }
+#about p { margin-top: 20px; font-size: clamp(17px, 1.4vw, 20px) }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 10px 28px; margin: 36px 0 0 }
+dt { font-weight: 600 }
+dd { margin: 0 }
+
+footer { padding: clamp(48px, 6vw, 96px) var(--gutter) 28px; background: var(--plum); color: #fbeee6 }
+.mark { max-width: none; font-size: clamp(72px, 23vw, 420px); font-weight: 700; line-height: .9; letter-spacing: -.05em; color: var(--peach) }
+.end { margin-top: clamp(32px, 4vw, 64px); font-size: 15px }
+
+/* Back to top: the ring fills as you scroll, and the label opens on hover and
+   at the end of the page. ToTop.js sets --read (0 to 1) and data-state. */
+.totop { position: fixed; right: 16px; bottom: 16px; z-index: 3; display: flex; align-items: center; height: 56px; border-radius: 28px; background: var(--peach); color: #35203a; font-weight: 600; text-decoration: none; box-shadow: 0 4px 16px #1b111e40; transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s, visibility .35s }
+.totop[data-state=hidden] { visibility: hidden; opacity: 0; transform: translateY(24px) }
+.totop:focus-visible { outline-color: var(--ink) }
+.totop[data-state=end]:focus-visible { outline-color: #fff }
+.totop span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width .4s cubic-bezier(.2, .7, .2, 1), padding .4s }
+.totop:is(:hover, :focus-visible, [data-state=end]) span { max-width: 130px; padding-left: 22px }
+.totop svg { flex: none; width: 56px; height: 56px; fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round }
+.totop circle { transform: rotate(-90deg); transform-origin: center }
+.totop .track { opacity: .2 }
+.totop .fill { stroke-linecap: butt; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--read, 0)) }
+.totop path { transition: transform .3s cubic-bezier(.2, .7, .2, 1) }
+.totop:hover path { transform: translateY(-4px) }
+
+dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: #1b111e; color: #f6ebe6 }
+dialog[open] { display: grid; grid-template-rows: minmax(0, 1fr) auto }
+dialog > img { width: 100%; height: 100%; padding: 16px 16px 0; object-fit: contain; touch-action: pan-y pinch-zoom }
+.cap { display: flex; align-items: center; gap: 4px; padding: 10px 16px }
+.cap p { margin-right: auto; line-height: 1.3 }
+.cap strong { font-weight: 600; margin-right: 8px }
+#v-note, #v-pos { color: #c9b5c6 }
+#v-pos { margin-right: 12px; white-space: nowrap; font-variant-numeric: tabular-nums }
+.cap button { flex: none; width: 44px; height: 44px; border-radius: 50% }
+.cap button:hover { background: #4a2a45 }
+.cap svg { width: 24px; margin: auto; display: block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round }
+
+@media (max-width: 760px) {
+  .strip { display: grid; grid-template: 1fr 1fr / 1fr 1fr }
+  .strip img { width: 100% }
+  #about { grid-template-columns: minmax(0, 1fr) }
+  #about > img { aspect-ratio: 4 / 3; object-position: 50% 0 }
+  #about > div { padding: 40px var(--gutter) 48px }
+}
+@media (max-width: 460px) {
+  dl { grid-template-columns: minmax(0, 1fr); gap: 0 }
+  dd { margin-bottom: 14px }
+  #v-note { display: block }
+}
+@media (hover: none) { #grid span { display: none } }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto }
+  #grid img, #grid span, .strip img, .site nav a, .totop, .totop * { transition: none }
+  #grid button:is(:hover, :focus-visible) img { transform: none }
+}
