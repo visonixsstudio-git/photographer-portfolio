@@ -25,6 +25,6 @@ Push the repository to GitHub and import it at [vercel.com/new](https://vercel.c
 
 ## Credits
 
-The sample landscapes were rendered by computer for this project. The sample photographs of people and animals are from [StockSnap](https://stocksnap.io) under CC0, by George Desipris, Matt Moloney, Jonas Svidras, Lex Aliviado, Joseph Young, Snapwire, Alex Andrews, Little Visuals, Jay Mantri, Michal Kulesza, Matthew Henry and one uncredited photographer.
+The sample landscapes were rendered by computer for this project. The sample photographs of people and animals are from [StockSnap](https://stocksnap.io) under CC0, by George Desipris, Matt Moloney, Jonas Svidras, Lex Aliviado, Joseph Young, Snapwire, Alex Andrews, Little Visuals, Jay Mantri, Michal Kulesza, Matthew Henry and one uncredited photographer. The portrait of the man with a pipe is by ThuyHaBich, from [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bearded_man_smoking_pipe-3013924.jpg), also under CC0.
 
 The typeface is [Familjen Grotesk](https://fonts.google.com/specimen/Familjen+Grotesk), under the SIL Open Font License.
